@@ -10,5 +10,5 @@ Table of Contents
 ---
 _Parameters explained_
 - sla (wiki page coming soon)
-- [[baseline|Parameters-explained-%5Bbaseline%5D]]
+- [[baseline|The-baseline-parameter]]
 - flags (wiki page coming soon)

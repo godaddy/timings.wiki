@@ -1,10 +1,19 @@
 # The baseline
 One of the main features of this API is the ability to compare current performance against a historical baseline. It gets the baseline from ElasticSearch based on these settings/filters:
 
-- The URL that is being tested
-- A time range
-- A percentile aggregation
-- Other 'log' filters
+- The URL that is being tested (or a wildcard, if `baseline.searchUrl` is used)
+- A time range (`baseline.days`)
+- A percentile aggregation (`baseline.perc`)
+- Extra padding (`baseline.padding`)
+- Other 'log' filters (`baseline.incl`)
+
+Below is an example of the baseline at work! You can see the actual performance, the baseline, the extra padding and ultimately the threshold that the API uses to set the `assert` field to `true` or `false`:
+
+
+[[https://github.com/godaddy/timings/blob/master/public/img/timings_baseline.png|alt=the baseline at work]]
+
+
+This example does not show the "flat SLA" because it was not used as a threshold. It will eventually _become_ the threshold if the actual performance would regress enough! The API will always know both values (**baseline+padding** and **flat sla**) but will use the lowest of those two as the threshold.
 
 ## The parameter
 Whenever a client calls the [`navtiming|usertiming|apitiming`] endpoint of the API, they have the option to include the `baseline` key in the POST body. The key looks like this:
@@ -71,7 +80,7 @@ In this example, the API will build a query that will grab all the records:
 - where `log.browser` = "Chrome"
 
 ---
-Example of the special "_match_log_" key:
+Example of the special `"_log_"` value in the `baseline.incl.browser` key:
 ```
 {
   ...
@@ -85,7 +94,7 @@ Example of the special "_match_log_" key:
     perc: 75,
     padding: 1.2,
     incl: {
-      "_match_log_": ['team', 'browser']
+      "browser": "_log_"
     }
   }
 }
@@ -94,6 +103,6 @@ Example of the special "_match_log_" key:
 In this example, the API will build a query that will grab all the records:
 - created in the last 7 days
 - that **_exactly_** match the current URL
-- where `log.team` = "TEST TEAM"
 - where `log.browser` = "Chrome"
+  - the value "Chrome" is copied from the value submitted in the `log.browser` object
 

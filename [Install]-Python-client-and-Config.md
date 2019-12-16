@@ -5,7 +5,7 @@ To make communication with the timings API a bit easier, we have created a numbe
     pip install timingsclient
     ```
 2. Create a config file  
-Instead of sending a list of parameters to the API on every call to the various endpoints, the config file can be used to set defaults. Some of the parameters can be overwritten when the client is initiated (see ...).
+Instead of sending a list of parameters to the API on every call to the various endpoints, the config file can be used to set defaults. Some of the parameters can be overwritten with the client's `.getapiparams()` function.
 
     Copy the sample config from the example below (or from [here](https://github.com/godaddy/timings-client-py/blob/master/timingsclient/default.yaml)) to a location on your system - for example: `/etc/timings/config.yaml`. You can now edit your file as needed.
 
@@ -45,3 +45,5 @@ api_params:
   env_target: "Sample target"
   team: "SAMPLE TEAM"
 ```
+
+more detailed information: https://github.com/godaddy/timings-client-py/blob/master/README.md

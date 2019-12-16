@@ -3,4 +3,4 @@
   * [Python client](https://github.com/godaddy/timings/wiki/%5BInstall%5D-Python-client-and-Config)
   * [JavaScript client](https://github.com/godaddy/timings/wiki/%5BInstall%5D-JavaScript-client-and-Config)
 * Use cases
-  * Asserting Pageload time (coming soon ...)
+  * [Asserting Pageload time](https://github.com/godaddy/timings/wiki/%5BUse-case%5D-Asserting-Page-Load-time)

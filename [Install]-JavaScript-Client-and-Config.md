@@ -7,12 +7,12 @@ To make communication with the timings API a bit easier, we have created a numbe
 2. Create a config file  
 Instead of sending a list of parameters to the API on every call to the various endpoints, a config file is used to set default values. Some of the parameters can be overwritten with the client's `.getApiParams()` function.
 
-    Copy the sample config from the example below (or from [here](https://github.com/godaddy/timings-client-js/blob/master/.config_sample.js)) to a location on your system - for example: `./perftimings.js`. You can now edit your file as needed.
+    Copy the sample config from the example below (or from [here](https://github.com/godaddy/timings-client-js/blob/master/.config_sample.js)) to a location on your system - for example: `/etc/timings/perftimings.js`. You can now edit your file as needed.
 
 3. Import and initiate the client
     ```
     const timings = require('timings-client-js');
-    const perf = new timings.PUtils('.perftimings.js');    
+    const perf = new timings.PUtils('/etc/timings/perftimings.js');    
     ```
 You can now use this client in your test scenarios. Some example use cases:
 * Asserting page load time

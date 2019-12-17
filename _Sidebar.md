@@ -3,6 +3,6 @@
   * [Python client](https://github.com/godaddy/timings/wiki/%5BInstall%5D-Python-client-and-Config)
   * [JavaScript client](https://github.com/godaddy/timings/wiki/%5BInstall%5D-JavaScript-client-and-Config)
 * General info
-  * [Parameters](https://github.com/godaddy/timings/wiki/%5BGeneral%5D-Parameters)
+  * [Parameters](https://github.com/godaddy/timings/wiki/%5BGeneral%5D-Baseline-vs-SLA-Parameters)
 * Use cases
   * [Asserting Pageload time](https://github.com/godaddy/timings/wiki/%5BUse-case%5D-Asserting-Page-Load-time)
